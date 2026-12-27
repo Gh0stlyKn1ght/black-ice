@@ -1,0 +1,91 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@define-color theme_bg_color @gunmetal;
+@define-color theme_fg_color @white;
+@define-color theme_base_color @carbon;
+@define-color theme_text_color @white;
+@define-color theme_selected_bg_color @accent;
+@define-color theme_selected_fg_color @carbon;
+@define-color accent_bg_color @accent;
+@define-color accent_fg_color @carbon;
+@define-color accent_color @accent;
+@define-color window_bg_color @gunmetal;
+@define-color window_fg_color @white;
+@define-color view_bg_color @carbon;
+@define-color view_fg_color @white;
+@define-color borders @border;
+@define-color warning_color @amber;
+@define-color error_color @red;
+@define-color success_color @green;
+window.background, dialog, filechooser, .background, toolbar, .sidebar, .view, treeview.view, textview text, list, menubar, statusbar { background-color:@gunmetal; color:@white; }
+headerbar, .titlebar { background:@graphite; color:@white; min-height:28px; padding:4px; border-bottom:1px solid @accent; }
+headerbar:backdrop,.titlebar:backdrop {background:@gunmetal;color:@steel;border-color:@border;}
+button, entry, searchentry, spinbutton, combobox button {background:@graphite;color:@white;border:1px solid @border;border-radius:4px;padding:4px 8px;box-shadow:none;text-shadow:none;}
+button:hover, row:hover, menuitem:hover, modelbutton:hover {background:@raised;color:@accent;}
+button:checked, button:active, button.suggested-action, selection, row:selected, .view:selected, .view:selected:focus, textview text selection {background:@accent;color:@carbon;text-shadow:none;}
+button.destructive-action {background:@red;color:@carbon;}
+*:focus {outline:2px solid @accent;outline-offset:-2px;}
+entry:focus {border-color:@accent;}
+*:disabled {color:@steel;text-shadow:none;}
+menu, .menu, popover, popover contents, tooltip, tooltip label {background:@graphite;color:@white;border-radius:4px;}
+menuitem, modelbutton {padding:4px 8px;}
+notebook header {background:@gunmetal;}
+notebook tab {padding:4px 8px;color:@steel;}
+notebook tab:checked {color:@white;box-shadow:inset 0 -2px @accent;}
+scrollbar slider {background:@steel;border:2px solid @gunmetal;border-radius:4px;min-width:6px;min-height:6px;}
+scale slider, scale highlight, progressbar progress, scrollbar slider:hover, check:checked, radio:checked {background-color:@accent;color:@carbon;}
+check,radio {border:1px solid @steel;}
+radio {border-radius:100%;}
+progressbar trough, scale trough {background:@raised;}
+.xfce4-panel, .xfce4-panel.background, .xfce4-panel button {background:@gunmetal;color:@white;padding:0 4px;border:0;box-shadow:none;border-radius:0;}
+.xfce4-panel button:checked {color:@accent;box-shadow:inset 0 -2px @accent;background:@graphite;}
+.xfce4-panel button:hover {background:@raised;}
+#XfceNotifyWindow, .notification {background:@gunmetal;color:@white;border:1px solid @border;border-left:3px solid @accent;padding:12px;border-radius:4px;}
+#XfceNotifyWindow label {color:@white;}
+
+/* Switchgear • low gloss panels, cut-corner controls, two signal colors */
+@define-color bi_signal @violet;
+window.background, filechooser, .background {background:@gunmetal;}
+.titlebar, headerbar {
+ background:linear-gradient(105deg,@graphite 0%, @gunmetal 75%, @raised 100%);
+ box-shadow:inset 3px 0 @accent, inset 0 -1px @border;
+ border:0; border-radius:0; padding:4px 8px;
+}
+.titlebar:backdrop,headerbar:backdrop {box-shadow:inset 0 -1px @border;}
+.titlebar .title, headerbar .title {font-weight:700;letter-spacing:1px;}
+button, entry, spinbutton, searchentry {border-radius:2px;}
+button:hover,button:focus,entry:focus {border-color:@accent;}
+entry:focus {box-shadow:inset 3px 0 @accent;}
+button:checked:hover,button.suggested-action:hover {color:@carbon; background:@white;}
+menu, popover contents {border:1px solid @border;box-shadow:inset 0 2px @accent;}
+menuitem:hover, modelbutton:hover {box-shadow:inset 3px 0 @accent;}
+menubar {background:@carbon;padding:2px 4px;border-bottom:1px solid @border;}
+menubar > menuitem {padding:4px 8px;}
+toolbar, .toolbar {background:@gunmetal;padding:4px;border-bottom:1px solid @border;}
+toolbar button {background:transparent;border-color:transparent;}
+toolbar button:hover {color:@accent;background:@raised;}
+notebook header {background:@carbon;border-bottom:1px solid @border;}
+notebook tab:checked {color:@accent;background:@graphite;box-shadow:inset 0 2px @accent;}
+notebook tab:hover {color:@white;background:@raised;}
+treeview.view, iconview.view, textview text {background:@carbon;color:@white;}
+treeview.view header button {background:@graphite;color:@bi_signal;border:0;border-bottom:1px solid @border;padding:6px 8px;}
+.sidebar,.sidebar .view,placessidebar list,.thunar .sidebar .view {background:@gunmetal;color:@white;}
+treeview.view:selected,iconview.view:selected,.sidebar .view:selected,.thunar .sidebar .view:selected {background:@accent;color:@carbon;}
+.thunar statusbar,statusbar {background:@graphite;color:@white;border-top:1px solid @border;padding:4px 8px;}
+.thunar .path-bar button:checked {background:@raised;color:@accent;box-shadow:inset 0 -2px @accent;}
+scrollbar slider {border-radius:0;background:@border;}
+scrollbar slider:hover {background:@accent;}
+progressbar progress {background:linear-gradient(to right,@bi_signal,@accent);border:0;border-radius:0;}
+tooltip,tooltip.background {background:@carbon;border:1px solid @accent;border-radius:2px;}
+tooltip label {background:transparent;color:@white;}
+.xfce4-panel.background,.xfce4-panel {background:@carbon;box-shadow:inset 0 -1px @border;color:@white;font-family:"Fira Code",monospace;font-size:10pt;}
+.xfce4-panel button {background:transparent;box-shadow:none;border:0;color:@white;padding:0 5px;}
+.xfce4-panel button:hover {background:@graphite;color:@accent;box-shadow:inset 0 -2px @accent;}
+.xfce4-panel button:checked {background:@raised;color:@accent;box-shadow:inset 0 -2px @accent;}
+#applicationsmenu-801 button {background:@accent;color:@carbon;font-weight:bold;letter-spacing:1px;padding:0 12px;}
+#applicationsmenu-801 button label {color:@carbon;}
+#applicationsmenu-801 button:hover {background:@bi_signal;}
+#pager-802 button {padding:0 8px;font-size:9pt;color:@steel;}
+#pager-802 button:checked {color:@accent;background:@graphite;}
+#clock-805 button {color:@white;letter-spacing:1px;background:@graphite;box-shadow:inset 0 -2px @bi_signal;padding:0 16px;}
+#XfdesktopIconView.view, XfdesktopIconView.view {background:transparent;color:@white;text-shadow:1px 1px 2px @carbon;}
+#XfdesktopIconView.view:selected, XfdesktopIconView.view:selected {background:@accent;color:@carbon;text-shadow:none;}

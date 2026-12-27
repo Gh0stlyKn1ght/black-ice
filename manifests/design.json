@@ -1,0 +1,24 @@
+{
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24
+  ],
+  "roles": "carbon gunmetal graphite raised border accent violet amber red green white steel",
+  "ice": "080A0E 11151C 1B222C 222B36 303B48 72E6E1 A78BFA FFB454 FF5364 83D6A2 D8E2E8 8797A8",
+  "chiba": "070B14 0C1421 14233A 203550 34526C 60EEE3 FF86AC FFB454 FF6879 94DAB7 EAF2F6 9CAEC3",
+  "phosphor": "080C09 101812 19241D 233228 35483A 9ADEA6 B9CBA1 E5C690 FF8A78 94DCA9 EDEBDD 98B39F",
+  "names": {
+    "ice": "BLACK ICE",
+    "chiba": "CHIBA NIGHTS",
+    "phosphor": "PHOSPHOR",
+    "folio": "FOLIO",
+    "purple-tokyo-bloom": "Kali Purple \u2014 Tokyo Bloom '96",
+    "wangan-sunset": "Wangan Sunset"
+  },
+  "folio": "090909 101010 181818 252523 3B3A37 E9E6DB C1BEB3 E0C9AB FF5849 D3D5BC E9E6DB A8A59D",
+  "purple-tokyo-bloom": "130B1C 1B1026 281735 432952 865897 D58AFF FF82CB FFB18C FF608E 92E2D4 F4E7FF BCA5CF",
+  "wangan-sunset": "0F0716 1A0C24 301629 643346 C96438 FFB38A C79EEA FFCC66 FF5C66 A9D9BF F8E6D2 C398AF"
+}

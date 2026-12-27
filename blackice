@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+case ${1:-} in
+  ice|chiba|phosphor|folio|purple-tokyo-bloom|wangan-sunset) ;;
+  *) echo "Usage: ./blackice ice|chiba|phosphor|folio|purple-tokyo-bloom|wangan-sunset"; exit 2;;
+esac
+n=BI-$1
+/usr/bin/python3 scripts/build.py
+root="$HOME/.local/share"
+target="$HOME/.themes/$n"
+mkdir -p "$target" "$HOME/.icons" "$root"/{qtermwidget6/color-schemes,qterminal/color-schemes,xfce4/terminal/colorschemes,backgrounds/black-ice}
+for component in gtk xfwm4 notifications; do
+  cp -R "themes/$component/$n/." "$target/"
+done
+cp -R "assets/icons/$n" "$HOME/.icons/"
+cp -R "assets/cursors/$n/." "$HOME/.icons/$n-cursor/"
+for folder in qtermwidget6 qterminal; do
+  cp "themes/terminal/$n.colorscheme" "$root/$folder/color-schemes/"
+done
+cp "themes/terminal/$n.theme" "$root/xfce4/terminal/colorschemes/"
+wall="$root/backgrounds/black-ice/$1.jpg"
+cp "wallpapers/$1.jpg" "$wall"
+setprop() { xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"; }
+setprop xsettings /Net/ThemeName string "$n"
+setprop xsettings /Net/IconThemeName string "$n"
+setprop xsettings /Gtk/CursorThemeName string "$n-cursor"
+setprop xfwm4 /general/theme string "$n"
+while read -r monitor; do
+  count=$(xfconf-query -c xfwm4 -p /general/workspace_count 2>/dev/null || echo 4)
+  for ((i=0;i<count;i++)); do
+    p="/backdrop/screen0/monitor$monitor/workspace$i"
+    setprop xfce4-desktop "$p/image-style" int 5
+    setprop xfce4-desktop "$p/last-image" string "$wall"
+  done
+done < <(xrandr --current | awk '$2=="connected"{print $1}')
+echo "Applied $n. Select $n in your terminal color settings."

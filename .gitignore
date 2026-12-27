@@ -1,0 +1,8 @@
+__pycache__/
+config/
+themes/*
+!themes/gtk/
+themes/gtk/*
+!themes/gtk/base.css
+assets/cursors/
+assets/icons/BI-*/
